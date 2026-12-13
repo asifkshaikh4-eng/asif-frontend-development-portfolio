@@ -4,9 +4,9 @@ A responsive, interactive portfolio showcasing four frontend demos, developed wi
 
 ## Live demo
 
-After enabling GitHub Pages, the website is available at:
+[**Open the live portfolio website**](https://asifkshaikh4-eng.github.io/asif-frontend-development-portfolio/)
 
-`https://<github-username>.github.io/asif-frontend-development-portfolio/`
+Once GitHub Pages finishes deployment, visitors can open the website directly in their browser. No download or installation is needed.
 
 ## Projects
 
