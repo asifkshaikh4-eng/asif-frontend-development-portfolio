@@ -108,7 +108,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 .summary {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:15px;
   margin:27px 0;
 }
@@ -330,6 +330,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 dialog {
   width:min(470px,94%);
+  max-height:90vh;
+  overflow-y:auto;
   border:1px solid #dbe3ee;
   border-radius:12px;
   padding:24px;
@@ -367,6 +369,8 @@ form label {
 
 form input, form select, form textarea {
   width:100%;
+  min-width:0;
+  max-width:100%;
 }
 
 textarea {
@@ -375,7 +379,7 @@ textarea {
 
 .form-row {
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
 }
 
@@ -394,11 +398,30 @@ textarea {
     min-height:160px;
   }
   .summary {
-    grid-template-columns:repeat(2,1fr);
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
 
 @media(max-width:520px) {
+  header {
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .brand {
+    font-size:20px;
+  }
+  .task-top, .card-buttons {
+    flex-wrap:wrap;
+  }
+  dialog {
+    padding:18px;
+  }
+  .form-row {
+    grid-template-columns:1fr;
+  }
+  .dialog-actions {
+    flex-wrap:wrap;
+  }
   main {
     width:94%;
     padding-top:22px;
@@ -416,6 +439,7 @@ textarea {
   }
   .toolbar input,.toolbar select {
     width:100%;
+    min-width:0;
   }
   .toolbar label {
     width:100%;
