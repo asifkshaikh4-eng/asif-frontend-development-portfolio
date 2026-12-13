@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoboFleet | Robot Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="../index.html"><span>◈</span> RoboFleet</a>
+    <div class="header-right"><span class="simulation">● Simulated data</span><a href="../index.html" class="back">Portfolio</a></div>
+  </header>
+  <main>
+    <div class="page-heading">
+      <div><p class="label">OPERATIONS / FLEET</p><h1>Fleet overview</h1><p>Monitor and control four virtual robot units.</p></div>
+      <div class="controls"><button id="pause" class="secondary">Pause simulation</button><button id="reset">Reset</button></div>
+    </div>
+    <section class="stats" aria-label="Fleet statistics">
+      <article><p>Active units</p><strong id="active-count">0</strong><small>Robots currently moving</small></article>
+      <article><p>Average battery</p><strong id="average-battery">0%</strong><small>Across all four units</small></article>
+      <article><p>Fleet distance</p><strong id="distance">0 m</strong><small>Simulated travel</small></article>
+      <article><p>Low battery alerts</p><strong id="alert-count">0</strong><small>Below 25% charge</small></article>
+    </section>
+    <div class="layout">
+      <section class="panel">
+        <div class="panel-heading"><div><h2>Warehouse floor</h2><p>Click a robot to inspect its telemetry.</p></div><span class="active-status" id="run-status">● Running</span></div>
+        <div id="map" class="map" aria-label="Simulated warehouse map">
+          <div class="zone zone-a">STORAGE A</div><div class="zone zone-b">STORAGE B</div>
+          <div class="zone zone-c">SORTING</div><div class="zone zone-d">DOCK</div>
+        </div>
+        <div class="map-footer"><span><i class="dot green"></i> Moving</span><span><i class="dot yellow"></i> Charging / idle</span><span>Virtual floor: 20 × 12 m</span></div>
+      </section>
+      <section class="panel details">
+        <div class="panel-heading"><h2>Robot controls</h2></div>
+        <label for="robot-select">Selected unit</label>
+        <select id="robot-select"></select>
+        <div class="selected"><span class="robot-symbol">◈</span><div><h3 id="unit-name">R-01</h3><p id="unit-status">Moving</p></div></div>
+        <div class="detail-row"><span>Battery</span><b id="unit-battery">0%</b></div><div class="battery-track"><div id="battery-fill"></div></div>
+        <div class="detail-row"><span>Temperature</span><b id="unit-temp">0°C</b></div>
+        <div class="detail-row"><span>Speed</span><b id="unit-speed">0 m/s</b></div>
+        <label for="speed">Set speed (m/s)</label><input type="range" min="0" max="3" step="0.25" value="1" id="speed">
+        <div class="control-grid"><button id="toggle-unit">Stop robot</button><button class="secondary" id="charge">Charge unit</button></div>
+        <p class="muted" id="action-message" aria-live="polite">Controls affect the simulation only.</p>
+      </section>
+    </div>
+    <section class="panel table-panel">
+      <div class="panel-heading"><h2>All units</h2><label>Filter units <select id="filter"><option value="all">All</option><option value="moving">Moving</option><option value="idle">Idle</option><option value="charging">Charging</option><option value="low">Low battery</option></select></label></div>
+      <div class="table-scroll"><table><thead><tr><th>Unit</th><th>Status</th><th>Battery</th><th>Speed</th><th>Temperature</th><th>Distance</th></tr></thead><tbody id="robot-table"></tbody></table></div>
+    </section>
+    <p class="note">Learning project: DOM updates, object state, events, timers and calculated metrics. No physical robots are connected.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

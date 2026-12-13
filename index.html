@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asif Shaikh | Frontend Project Lab</title>
+  <meta name="description" content="Four interactive learning projects using HTML, CSS and JavaScript.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="brand"><span>AS</span> Asif Shaikh</a>
+    <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About the lab</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">FRONTEND DEVELOPMENT PORTFOLIO</p>
+        <h1>Ideas into<br><em>working interfaces.</em></h1>
+        <p class="intro">Four hands-on projects exploring responsive design, JavaScript logic and browser-based interactions.</p>
+        <a href="#projects" class="primary">Explore projects</a>
+      </div>
+      <div class="code-window" aria-hidden="true">
+        <div class="window-bar"><span></span><span></span><span></span><small>project-lab.js</small></div>
+        <pre><span class="pink">const</span> toolkit = [
+  <span class="green">"HTML"</span>,
+  <span class="green">"CSS"</span>,
+  <span class="green">"JavaScript"</span>
+];
+
+<span class="pink">function</span> <span class="blue">build</span>(idea) {
+  <span class="pink">return</span> "Building " + idea;
+}
+
+<span class="blue">build</span>(<span class="green">"RoboFleet"</span>);</pre>
+        <div class="window-footer">Vanilla JavaScript <span>●</span></div>
+      </div>
+    </section>
+    <section class="projects" id="projects">
+      <div class="section-heading"><div><p class="eyebrow">PROJECT LAB</p><h2>Selected projects</h2></div><p>Try each working demo.</p></div>
+      <div class="project-grid">
+        <article class="project">
+          <a href="robot-fleet/index.html" class="visual robot" aria-label="Open RoboFleet dashboard">
+            <div class="mini-window robot-window">
+              <div class="mini-head"><b>◈ RoboFleet</b><span>● Simulation</span></div>
+              <div class="mini-stats"><div>Active units<strong>3 / 4</strong></div><div>Avg battery<strong>65%</strong></div><div>Alerts<strong>1</strong></div></div>
+              <div class="mini-map"><span class="unit u1">R1</span><span class="unit u2">R2</span><span class="unit u3">R3</span><span class="unit u4">R4</span></div>
+            </div>
+          </a>
+          <div class="project-info"><div class="tags"><span>Simulation</span><span>DOM</span></div><h3>RoboFleet Monitor</h3><p>Interactive robot fleet dashboard with simulated telemetry, battery levels and speed controls.</p><a class="project-link" href="robot-fleet/index.html">View dashboard</a></div>
+        </article>
+        <article class="project">
+          <a href="quick-quiz/index.html" class="visual quiz" aria-label="Open QuickQuiz">
+            <div class="mini-window quiz-window">
+              <div class="mini-head"><b>QuickQuiz</b><span>Question 1 of 5</span></div>
+              <div class="mini-progress"><span></span></div>
+              <strong class="mini-question">What does HTML stand for?</strong>
+              <div class="mini-option">High Text Machine Language</div>
+              <div class="mini-option correct-option">HyperText Markup Language <b>✓</b></div>
+              <div class="mini-option">Home Tool Markup Language</div>
+              <div class="mini-buttons"><span>Next question</span><small>Score: 1</small></div>
+            </div>
+          </a>
+          <div class="project-info"><div class="tags"><span>Arrays</span><span>Click events</span></div><h3>QuickQuiz</h3><p>A multiple-choice quiz with instant feedback, question progress and a final score.</p><a class="project-link" href="quick-quiz/index.html">View quiz</a></div>
+        </article>
+        <article class="project">
+          <a href="task-flow/index.html" class="visual task" aria-label="Open TaskFlow project board">
+            <div class="mini-window task-window"><div class="mini-head"><b>TaskFlow</b><span>+ New task</span></div><div class="mini-board"><div><b>To do</b><i>Research UI</i><i>Build layout</i></div><div><b>In progress</b><i>Write script</i></div><div><b>Done</b><i>Set up repo</i><i>Test mobile</i></div></div></div>
+          </a>
+          <div class="project-info"><div class="tags"><span>CRUD</span><span>Local storage</span></div><h3>TaskFlow Board</h3><p>Create, edit, filter, prioritize and organize tasks in a three-column Kanban board.</p><a class="project-link" href="task-flow/index.html">View task board</a></div>
+        </article>
+        <article class="project">
+          <a href="spendwise/index.html" class="visual finance" aria-label="Open SpendWise expense tracker">
+            <div class="mini-window finance-window"><div class="mini-head"><b>SpendWise</b><span>₹ INR</span></div><div class="mini-finance"><div><small>Balance</small><strong>₹ 26,100</strong><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="mini-ring"></div></div><div class="mini-entry">Food &amp; groceries <b>−₹1,250</b></div><div class="mini-entry">Freelance project <b>+₹8,000</b></div></div>
+          </a>
+          <div class="project-info"><div class="tags"><span>Forms</span><span>Data visualization</span></div><h3>SpendWise Tracker</h3><p>Record income and expenses, view calculated totals, and explore spending by category.</p><a class="project-link" href="spendwise/index.html">View expense tracker</a></div>
+        </article>
+      </div>
+    </section>
+    <section id="about" class="about"><div><p class="eyebrow">ABOUT THE LAB</p><h2>Built to learn by doing.</h2></div><div><p>These AI-assisted practice projects focus on the fundamentals: semantic HTML, responsive CSS and plain JavaScript. Each demo has its own files and works without a framework or external API.</p><p>Explore the source code, try the interactions and experiment with improvements.</p></div></section>
+  </main>
+  <footer><span>© <span id="year">2026</span> Asif Shaikh · Frontend Project Lab</span><span>HTML / CSS / JAVASCRIPT</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>

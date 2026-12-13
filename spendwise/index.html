@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendWise | Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="../index.html"><span>₹</span> SpendWise</a><a class="back" href="../index.html">Portfolio</a></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">PERSONAL FINANCE DEMO</p><h1>Track your money.</h1><p>Record income and expenses and see where your money goes.</p></div><div><label for="period">Show period</label><select id="period"><option value="all">All time</option><option value="month">This month</option></select></div></div>
+    <section class="summary">
+      <article class="balance"><span>Net balance</span><strong id="balance">₹0</strong><small>Income minus expenses in selected period</small></article>
+      <article><span>Total income</span><strong id="income">₹0</strong><small class="positive">Money received</small></article>
+      <article><span>Total expenses</span><strong id="expenses">₹0</strong><small class="negative">Money spent</small></article>
+    </section>
+    <div class="layout">
+      <section class="panel">
+        <h2 id="form-heading">Add a transaction</h2>
+        <form id="transaction-form">
+          <input type="hidden" id="transaction-id">
+          <fieldset><legend>Transaction type</legend><div class="type-buttons"><label><input type="radio" name="type" value="expense" checked> Expense</label><label><input type="radio" name="type" value="income"> Income</label></div></fieldset>
+          <label for="description">Description</label><input type="text" id="description" maxlength="75" placeholder="e.g. Grocery shopping" required>
+          <label for="amount">Amount (₹)</label><input type="number" id="amount" step="0.01" min="0.01" max="100000000" placeholder="0.00" required>
+          <div class="row"><div><label for="category">Category</label><select id="category"></select></div><div><label for="date">Date</label><input type="date" id="date" required></div></div>
+          <div class="form-actions"><button type="submit" class="primary" id="save">Add transaction</button><button type="button" id="cancel" hidden>Cancel edit</button></div>
+        </form>
+        <p id="form-message" class="note" role="status">Entries are stored locally in your browser.</p>
+      </section>
+      <section class="panel expenses-panel">
+        <div class="panel-header"><div><h2>Spending breakdown</h2><p>Expenses by category</p></div><span class="currency">INR</span></div>
+        <div class="donut-layout"><div class="donut" id="donut"><div><span>Total spent</span><strong id="chart-total">₹0</strong></div></div><div id="categories" class="categories"></div></div>
+        <div class="insight" id="insight">Add an expense to see your largest spending category.</div>
+      </section>
+    </div>
+    <section class="panel history">
+      <div class="panel-header"><div><h2>Transactions</h2><p>Sample entries are included to demonstrate the tracker.</p></div><button class="secondary" id="export">Export CSV</button></div>
+      <div class="filters"><input type="search" id="search" placeholder="Search transactions" aria-label="Search transactions"><select id="type-filter" aria-label="Filter transaction type"><option value="all">All types</option><option value="expense">Expenses</option><option value="income">Income</option></select></div>
+      <div class="table-scroll"><table><thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="transactions"></tbody></table></div>
+    </section>
+    <p class="note bottom-note">This is a frontend learning project. It uses sample data and browser storage; no bank accounts or real financial services are connected.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

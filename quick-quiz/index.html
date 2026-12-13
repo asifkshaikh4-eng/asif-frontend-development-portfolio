@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickQuiz | Web Development Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="../index.html"><span>Q</span> QuickQuiz</a>
+    <a class="back" href="../index.html">Portfolio</a>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p class="eyebrow">WEB DEVELOPMENT BASICS</p>
+      <h1>Test your knowledge.</h1>
+      <p>Answer five simple questions about HTML, CSS and JavaScript.</p>
+    </div>
+
+    <section class="quiz" id="quiz">
+      <div class="quiz-top">
+        <span id="question-number">Question 1 of 5</span>
+        <span class="score">Score: <strong id="score">0</strong></span>
+      </div>
+
+      <div class="progress">
+        <div id="progress-bar"></div>
+      </div>
+
+      <h2 id="question">Question</h2>
+      <div class="options" id="options">
+        <button class="option" type="button"></button>
+        <button class="option" type="button"></button>
+        <button class="option" type="button"></button>
+        <button class="option" type="button"></button>
+      </div>
+
+      <p class="feedback" id="feedback" aria-live="polite">
+        Select one answer to continue.
+      </p>
+      <div class="quiz-bottom">
+        <button class="secondary" type="button" id="restart">Restart</button>
+        <button class="primary" type="button" id="next" disabled>Next question</button>
+      </div>
+    </section>
+
+    <section class="quiz result" id="result" hidden>
+      <div class="result-icon" aria-hidden="true">✓</div>
+      <h2>Quiz complete!</h2>
+      <p>Here is how you did.</p>
+      <strong class="final-score" id="final-score">0 / 5</strong>
+      <p id="result-message"></p>
+
+      <div class="result-stats">
+        <div><span>Correct answers</span><strong id="correct-count">0</strong></div>
+        <div><span>Incorrect answers</span><strong id="wrong-count">0</strong></div>
+      </div>
+      <button class="primary" type="button" id="try-again">Try again</button>
+    </section>
+
+    <p class="project-note">A simple vanilla JavaScript project using arrays, variables, click events and conditional statements.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

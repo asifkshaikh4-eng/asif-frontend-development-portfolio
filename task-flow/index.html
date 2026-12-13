@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Project Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="../index.html" class="brand"><span>▤</span> TaskFlow</a><a href="../index.html" class="back">Portfolio</a></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">PROJECT WORKSPACE</p><h1>My task board</h1><p>Organize work, set priorities and track progress.</p></div><button id="new-task" class="primary">+ New task</button></div>
+    <section class="summary">
+      <div><span>Total tasks</span><strong id="total">0</strong></div><div><span>In progress</span><strong id="in-progress">0</strong></div><div><span>Completed</span><strong id="completed">0</strong></div><div class="progress"><span>Completion rate</span><strong id="percent">0%</strong><div class="track"><div id="progress-bar"></div></div></div>
+    </section>
+    <div class="toolbar"><label for="search">Search tasks</label><input type="search" id="search" placeholder="Search by title or description"><label for="priority-filter">Priority</label><select id="priority-filter"><option value="all">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+    <div class="board">
+      <section class="column" data-status="todo"><h2><i></i> To do <span id="todo-count">0</span></h2><div class="task-list" id="todo-list"></div></section>
+      <section class="column" data-status="doing"><h2><i></i> In progress <span id="doing-count">0</span></h2><div class="task-list" id="doing-list"></div></section>
+      <section class="column" data-status="done"><h2><i></i> Done <span id="done-count">0</span></h2><div class="task-list" id="done-list"></div></section>
+    </div>
+    <p id="board-message" role="status">Drag a task between columns or change its status using the dropdown. Tasks are saved in this browser.</p>
+  </main>
+  <dialog id="task-dialog">
+    <form id="task-form">
+      <div class="dialog-heading"><h2 id="dialog-title">New task</h2><button type="button" id="close-dialog" class="plain" aria-label="Close">×</button></div>
+      <input type="hidden" id="task-id">
+      <label for="task-title">Task title</label><input type="text" id="task-title" required maxlength="80" placeholder="e.g. Review homepage layout">
+      <label for="task-description">Description</label><textarea id="task-description" rows="3" maxlength="220" placeholder="What needs to be done?"></textarea>
+      <div class="form-row"><div><label for="task-priority">Priority</label><select id="task-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div><div><label for="task-status">Status</label><select id="task-status"><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option></select></div></div>
+      <label for="task-date">Due date (optional)</label><input type="date" id="task-date">
+      <div class="dialog-actions"><button type="button" id="cancel">Cancel</button><button type="submit" class="primary">Save task</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f1fa;
+  color: #28243d;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 5%;
+  background: white;
+  border-bottom: 1px solid #e4e0ed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.logo span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: #6950c7;
+  color: white;
+  border-radius: 9px;
+  font-size: 19px;
+}
+
+.back {
+  color: #6049b7;
+  border: 1px solid #ddd7ee;
+  padding: 9px 15px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+main {
+  width: 92%;
+  max-width: 720px;
+  margin: auto;
+  padding: 42px 0;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: #6b52c5;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+  margin: 12px 0;
+}
+
+p {
+  color: #716c83;
+  line-height: 1.6;
+}
+
+.quiz {
+  background: white;
+  border: 1px solid #e3deee;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 12px 32px #5543710b;
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #6d6389;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.score {
+  background: #eee9ff;
+  color: #634ab9;
+  padding: 7px 11px;
+  border-radius: 7px;
+}
+
+.progress {
+  height: 7px;
+  margin: 16px 0 26px;
+  background: #edeaf4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  width: 20%;
+  height: 100%;
+  background: #785bd6;
+  border-radius: 8px;
+  transition: width 0.2s;
+}
+
+h2 {
+  font-size: clamp(22px, 3vw, 27px);
+  line-height: 1.35;
+  margin: 0 0 22px;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid #ded8eb;
+  font-weight: 600;
+  padding: 12px 16px;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #987ce7;
+  outline-offset: 3px;
+}
+
+.option {
+  text-align: left;
+  background: #faf9fc;
+  color: #403953;
+  min-height: 50px;
+}
+
+.option:hover:not(:disabled) {
+  background: #f0eafd;
+  border-color: #9e88e4;
+}
+
+.option.correct {
+  background: #e3f4e9;
+  color: #1d7044;
+  border-color: #72bd91;
+}
+
+.option.incorrect {
+  background: #fce8e8;
+  color: #a83d43;
+  border-color: #e4a1a3;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.feedback {
+  min-height: 48px;
+  margin: 17px 0 12px;
+  font-size: 15px;
+}
+
+.quiz-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #ece8f2;
+}
+
+.primary {
+  color: white;
+  background: #6950c7;
+  border-color: #6950c7;
+}
+
+.primary:hover:not(:disabled) {
+  background: #5239b2;
+}
+
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.secondary {
+  color: #6c6483;
+  background: white;
+}
+
+.secondary:hover {
+  background: #f3effa;
+}
+
+.result {
+  text-align: center;
+}
+
+.result-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #e9e4fb;
+  color: #6b50c7;
+  font-size: 34px;
+  margin: 0 auto 18px;
+}
+
+.result h2 {
+  margin-bottom: 8px;
+}
+
+.final-score {
+  display: block;
+  color: #6950c7;
+  font-size: 54px;
+  font-weight: 800;
+  margin: 16px 0;
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.result-stats div {
+  background: #f4f2f9;
+  padding: 16px;
+  border-radius: 9px;
+}
+
+.result-stats span {
+  color: #6d6389;
+  font-size: 14px;
+}
+
+.result-stats strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 8px;
+}
+
+.project-note {
+  text-align: center;
+  margin: 20px auto;
+  font-size: 14px;
+}
+
+@media (max-width: 500px) {
+  main {
+    padding: 28px 0;
+  }
+
+  .quiz {
+    padding: 18px;
+  }
+
+  .feedback {
+    min-height: 60px;
+  }
+}
