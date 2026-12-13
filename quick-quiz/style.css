@@ -153,6 +153,7 @@ button:focus-visible, a:focus-visible {
   background: #faf9fc;
   color: #403953;
   min-height: 50px;
+  overflow-wrap: anywhere;
 }
 
 .option:hover:not(:disabled) {
@@ -244,7 +245,7 @@ button:focus-visible, a:focus-visible {
 
 .result-stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin: 24px 0;
 }
@@ -273,6 +274,15 @@ button:focus-visible, a:focus-visible {
 }
 
 @media (max-width: 500px) {
+  header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
   main {
     padding: 28px 0;
   }
@@ -283,5 +293,18 @@ button:focus-visible, a:focus-visible {
 
   .feedback {
     min-height: 60px;
+  }
+
+  .quiz-bottom {
+    flex-wrap: wrap;
+  }
+
+  .quiz-bottom button {
+    flex: 1;
+  }
+
+  .result-stats div {
+    padding: 12px;
+    overflow-wrap: anywhere;
   }
 }
