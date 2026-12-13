@@ -66,7 +66,7 @@ nav a:hover {
   background: #0e1826;
   color: #fff;
   display: grid;
-  grid-template-columns: 1.1fr .9fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
   gap: 60px;
   align-items: center;
   padding: 65px max(5%, calc((100% - 1150px)/2)) 76px;
@@ -218,7 +218,7 @@ h2 {
 
 .project-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -234,8 +234,8 @@ h2 {
 .visual {
   display: grid;
   place-items: center;
-  height: 245px;
-  overflow: hidden;
+  min-height: 245px;
+  padding: 16px;
   transition: filter .2s;
 }
 
@@ -260,8 +260,9 @@ h2 {
 }
 
 .mini-window {
-  width: 84%;
+  width: 100%;
   max-width: 410px;
+  min-width: 0;
   min-height: 175px;
   background: #fff;
   box-shadow: 0 14px 34px #152c4329;
@@ -304,6 +305,8 @@ h2 {
   background: #233249;
   padding: 8px;
   flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
   border-radius: 4px;
   color: #a9bad0;
 }
@@ -415,7 +418,7 @@ h2 {
 
 .mini-board {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -424,6 +427,7 @@ h2 {
   padding: 7px;
   border-radius: 5px;
   min-height: 108px;
+  overflow-wrap: break-word;
 }
 
 .mini-board i {
@@ -459,6 +463,7 @@ h2 {
 .mini-ring {
   width:65px;
   height:65px;
+  flex-shrink: 0;
   border-radius:50%;
   background:conic-gradient(#158564 0 52%,#eaba50 52% 77%,#94b8e8 77%);
   position:relative;
@@ -497,6 +502,7 @@ h2 {
 .mini-entry {
   display:flex;
   justify-content:space-between;
+  gap: 8px;
   padding:7px;
   border-bottom:1px solid #edf2ef;
 }
@@ -586,7 +592,7 @@ footer {
     gap:24px;
   }
   .visual {
-    height:220px;
+    min-height: 0;
   }
 }
 
@@ -595,8 +601,15 @@ footer {
     flex-wrap:wrap;
     gap:12px;
   }
+  nav {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
   .hero {
     padding-bottom:42px;
+  }
+  h1 {
+    font-size: clamp(32px, 10vw, 40px);
   }
   .section-heading {
     display:block;
@@ -604,11 +617,43 @@ footer {
   .projects,.about {
     padding:42px 0;
   }
+  .project-grid {
+    gap: 20px;
+  }
   .visual {
-    height:190px;
+    padding: 14px;
   }
   .mini-window {
-    width:90%;
+    min-height: 0;
+    padding: 12px;
+  }
+  .mini-head {
+    gap: 8px;
+  }
+  .mini-stats div, .mini-board div {
+    padding: 6px;
+  }
+  .mini-board i {
+    padding: 7px 4px;
+  }
+  .mini-finance {
+    gap: 8px;
+  }
+  .mini-finance strong {
+    font-size: clamp(17px, 5vw, 22px);
+  }
+  .mini-bars i {
+    width: 8px;
+  }
+  .mini-ring {
+    width: 50px;
+    height: 50px;
+  }
+  .mini-ring:after {
+    inset: 11px;
+  }
+  .project-info {
+    padding: 20px;
   }
   footer {
     flex-direction:column;
@@ -616,11 +661,5 @@ footer {
   pre {
     font-size:12px;
     padding:17px;
-  }
-}
-
-@media (max-width: 480px) {
-  .visual.quiz {
-    height: 235px;
   }
 }
