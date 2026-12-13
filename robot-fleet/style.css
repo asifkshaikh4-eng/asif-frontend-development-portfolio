@@ -128,7 +128,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 
 .stats {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:14px;
   margin:26px 0 20px;
 }
@@ -138,6 +138,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
   border:1px solid #2e4056;
   border-radius:11px;
   padding:20px;
+  min-width:0;
 }
 
 .stats strong {
@@ -146,6 +147,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
   margin:7px 0;
   color:#f4f8ff;
   font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
 }
 
 .stats small {
@@ -155,7 +157,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 
 .layout {
   display:grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: minmax(0,1.6fr) minmax(0,1fr);
   gap: 18px;
 }
 
@@ -399,13 +401,15 @@ td:first-child {
     grid-template-columns:1fr;
   }
   .stats {
-    grid-template-columns:repeat(2,1fr);
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
 
 @media(max-width:520px) {
   header {
     padding:16px 4%;
+    flex-wrap:wrap;
+    gap:10px;
   }
   .logo {
     font-size:19px;
@@ -436,7 +440,20 @@ td:first-child {
   .panel-heading {
     flex-wrap:wrap;
   }
-  .control-grid {
+  .controls, .control-grid {
     flex-wrap:wrap;
+  }
+  .zone {
+    padding:4px;
+    font-size:10px;
+    overflow-wrap:break-word;
+  }
+  .robot {
+    width:38px;
+    min-height:34px;
+    font-size:11px;
+  }
+  .table-scroll {
+    max-width:100%;
   }
 }
